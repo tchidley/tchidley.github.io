@@ -130,3 +130,82 @@ a { color: inherit; }
   .site-footer { flex-direction: column; text-align: center; }
   .brand-name { font-size: .78rem; }
 }
+
+
+
+
+
+/* =====================================
+   EDUCATION JOURNEY
+===================================== */
+
+.education-section {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.education-section h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.education-intro {
+    color: #888;
+    margin-bottom: 30px;
+}
+
+.education-container {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.education-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* CLICKABLE SCHOOL AREAS */
+
+.school-link {
+    position: absolute;
+    top: 22.62%;
+    height: 65.08%;
+    width: 12%;
+    border-radius: 12px;
+    transition: outline 0.2s ease;
+}
+
+.queen    { left: 4%; }
+.lccvi    { left: 16.86%; }
+.guelph   { left: 29.81%; }
+.wayne    { left: 42.71%; }
+.western  { left: 55.62%; }
+.waterloo { left: 68.52%; }
+.lambton  { left: 81.43%; }
+
+/* HOVER EFFECT */
+
+.school-link:hover {
+    outline: 3px solid #4da3ff;
+    outline-offset: 2px;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.school-link:focus-visible {
+    outline: 3px solid #4da3ff;
+    outline-offset: 2px;
+}
+
+
+
+
+
+
+
+
+
+
