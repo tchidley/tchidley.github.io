@@ -93,7 +93,7 @@ a { color: inherit; }
     max-width: 75%;
     max-height: 75%;
     position: relative;
-    top: -49px;
+    top: -48px;
 }
 .publication-meta { display: flex; justify-content: space-between; align-items: center; padding: 13px 17px; border-top: 1px solid var(--line); }
 .publication-meta span { color: #a99d88; font-size: .65rem; letter-spacing: .16em; }
