@@ -82,7 +82,17 @@ a { color: inherit; }
 .publication-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .publication-card { overflow: hidden; border-radius: 7px; transition: transform .25s, border-color .25s; }
 .publication-image { height: 190px; display: grid; place-items: center; padding: 18px; background: radial-gradient(ellipse, rgba(160,119,46,.13), rgba(0,0,0,.7)); }
-.publication-image img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.publication-image img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.publication-image img.thumbnail-2019 {
+    max-width: 75%;
+    max-height: 75%;
+}
 .publication-meta { display: flex; justify-content: space-between; align-items: center; padding: 13px 17px; border-top: 1px solid var(--line); }
 .publication-meta span { color: #a99d88; font-size: .65rem; letter-spacing: .16em; }
 .publication-meta strong { color: var(--gold-light); font: 600 1rem var(--font-heading); }
