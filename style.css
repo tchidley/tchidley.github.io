@@ -206,6 +206,33 @@ a { color: inherit; }
 
 
 
+/* Clickable university logo cards */
+.university-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    min-height: 230px;
+    padding: 25px;
+}
+
+.university-link img {
+    display: block;
+    width: 100%;
+    max-width: 230px;
+    height: 155px;
+    object-fit: contain;
+    margin: auto;
+    transition: transform 0.25s ease;
+}
+
+.university-link:hover img {
+    transform: scale(1.04);
+}
+
 
 
 
