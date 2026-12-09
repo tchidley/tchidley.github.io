@@ -201,7 +201,12 @@ a { color: inherit; }
 }
 
 
-
+.school-link,
+.school-link:focus,
+.school-link:focus-visible,
+.school-link:active {
+  outline: none !important;
+}
 
 
 
