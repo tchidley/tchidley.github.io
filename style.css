@@ -176,12 +176,12 @@ a { color: inherit; }
 }
 
 .queen    { left: 4.3%; }
-.lccvi    { left: 17.4%; }
+.lccvi    { left: 17.5%; }
 .guelph   { left: 30.7%; }
 .wayne    { left: 44.0%; }
 .western  { left: 57.2%; }
 .waterloo { left: 70.5%; }
-.lambton  { left: 83.6%; }
+.lambton  { left: 83.7%; }
 
 /* HOVER POP - no shifting, no blue border */
 .school-link:hover {
