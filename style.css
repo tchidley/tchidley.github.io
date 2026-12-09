@@ -209,12 +209,29 @@ a { color: inherit; }
 }
 
 
+.school-link {
+  outline: none !important;
+  border-radius: 16px;
+  cursor: pointer;
+
+  /* makes the pop smooth */
+  transition: all 0.2s ease;
+}
+
+.school-link:focus,
+.school-link:focus-visible,
+.school-link:active {
+  outline: none !important;
+}
+
+
+/* THE HOVER POP */
 .school-link:hover {
-  background: rgba(9, 105, 218, 0.08);
-  box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.35),
-              0 8px 24px rgba(0, 0, 0, 0.18);
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   transform: translateY(-4px) scale(1.02);
 }
+
 
 
 /* Clickable university logo cards */
