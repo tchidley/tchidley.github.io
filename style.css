@@ -167,6 +167,10 @@ a { color: inherit; }
     height: auto;
 }
 
+
+
+
+
 /* CLICKABLE SCHOOL AREAS */
 
 .school-link {
@@ -175,7 +179,9 @@ a { color: inherit; }
     height: 65.08%;
     width: 12%;
     border-radius: 12px;
-    transition: outline 0.2s ease;
+    cursor: pointer;
+    outline: none !important;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .queen    { left: 4%; }
@@ -186,12 +192,22 @@ a { color: inherit; }
 .waterloo { left: 68.52%; }
 .lambton  { left: 81.43%; }
 
-/* HOVER EFFECT */
-
+/* HOVER POP - no shifting, no blue border */
 .school-link:hover {
-    outline: 3px solid #4da3ff;
-    outline-offset: 2px;
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
+
+.school-link:focus,
+.school-link:focus-visible,
+.school-link:active {
+    outline: none !important;
+}
+
+
+
+
+
 
 /* KEYBOARD ACCESSIBILITY */
 
