@@ -88,7 +88,6 @@ a { color: inherit; }
     max-height: 100%;
     object-fit: contain;
 }
-
 .publication-image img.thumbnail-2019 {
     max-width: 75%;
     max-height: 75%;
@@ -131,10 +130,6 @@ a { color: inherit; }
   .brand-name { font-size: .78rem; }
 }
 
-
-
-
-
 /* =====================================
    EDUCATION JOURNEY
 ===================================== */
@@ -166,10 +161,6 @@ a { color: inherit; }
     width: 100%;
     height: auto;
 }
-
-
-
-
 
 /* CLICKABLE SCHOOL AREAS */
 
@@ -204,52 +195,6 @@ a { color: inherit; }
     outline: none !important;
 }
 
-
-
-
-
-
-/* KEYBOARD ACCESSIBILITY */
-
-.school-link:focus-visible {
-    outline: 3px solid #4da3ff;
-    outline-offset: 2px;
-}
-
-
-.school-link,
-.school-link:focus,
-.school-link:focus-visible,
-.school-link:active {
-  outline: none !important;
-}
-
-
-.school-link {
-  outline: none !important;
-  border-radius: 16px;
-  cursor: pointer;
-
-  /* makes the pop smooth */
-  transition: all 0.2s ease;
-}
-
-.school-link:focus,
-.school-link:focus-visible,
-.school-link:active {
-  outline: none !important;
-}
-
-
-/* THE HOVER POP */
-.school-link:hover {
-  background: rgba(255, 255, 255, 0.25);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-  transform: translateY(-4px) scale(1.02);
-}
-
-
-
 /* Clickable university logo cards */
 .university-link {
     display: flex;
@@ -276,7 +221,3 @@ a { color: inherit; }
 .university-link:hover img {
     transform: scale(1.04);
 }
-
-
-
-
