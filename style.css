@@ -175,13 +175,13 @@ a { color: inherit; }
     transition: background 0.2s ease, box-shadow 0.2s ease;
 }
 
-.queen    { left: 4%; }
-.lccvi    { left: 17.3%; }
-.guelph   { left: 30.6%; }
-.wayne    { left: 43.9%; }
+.queen    { left: 4.3%; }
+.lccvi    { left: 17.4%; }
+.guelph   { left: 30.7%; }
+.wayne    { left: 44.0%; }
 .western  { left: 57.2%; }
 .waterloo { left: 70.5%; }
-.lambton  { left: 83.8%; }
+.lambton  { left: 83.6%; }
 
 /* HOVER POP - no shifting, no blue border */
 .school-link:hover {
