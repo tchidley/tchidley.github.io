@@ -403,7 +403,7 @@ a.mercor-link:hover { background: #333; }
 
 
 .linkedin-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-8px);
   border-color: rgba(255, 210, 100, 0.95);
 
   background: rgba(212, 175, 55, 0.075);
