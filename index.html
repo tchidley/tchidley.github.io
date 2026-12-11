@@ -338,17 +338,36 @@
           </div>
         </section>
 
+
+
+        
         <section class="content-section contact-section" id="contact">
           <div class="section-heading reveal">
             <p class="eyebrow">09 / GET IN TOUCH</p>
             <h2>Let's <span>Connect</span></h2>
             <p class="section-intro">For professional inquiries, collaborations and conversations about science and technology.</p>
           </div>
+
           <div class="contact-links reveal">
             <a class="button button-gold" href="mailto:chidleytristan@gmail.com">Email Tristan</a>
             <a class="button button-outline" href="https://github.com/tchidley" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
           </div>
-          <p class="muted small-note">LinkedIn link will be updated once the correct profile URL is confirmed.</p>
+
+          <!-- LinkedIn Profile Badge -->
+          <div class="linkedin-badge-container reveal">
+            <div class="badge-base LI-profile-badge"
+                 data-locale="en_US"
+                 data-size="large"
+                 data-theme="dark"
+                 data-type="VERTICAL"
+                 data-vanity="tristan-chidley"
+                 data-version="v1">
+              <a class="badge-base__link LI-simple-link"
+                 href="https://www.linkedin.com/in/tristan-chidley/">
+                 Tristan Chidley
+              </a>
+            </div>
+          </div>
         </section>
       </main>
 
@@ -358,8 +377,14 @@
         <a href="#home" class="back-to-top">Back to top ↑</a>
       </footer>
     </div>
+
     <script src="script.js"></script>
 
+    <!-- LinkedIn Badge Script -->
+    <script src="https://platform.linkedin.com/badges/js/profile.js"
+    async defer type="text/javascript"></script>
+
+    <!-- Mercor Card Flip Animation -->
     <script>
       const card = document.getElementById("mercorCard");
       function toggleFlip() {
@@ -376,5 +401,3 @@
     </script>
   </body>
 </html>
-
-
