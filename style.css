@@ -649,3 +649,85 @@ a.mercor-link:hover { background: #333; }
 
 
 
+
+/* =========================================
+   CONTACT LOGO LINKS
+========================================= */
+
+.contact-logo-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 65px;
+    margin: 35px auto 45px;
+}
+
+.contact-logo-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    text-decoration: none;
+    color: #ffffff;
+
+    transition: transform 0.35s ease;
+}
+
+.contact-logo-link img {
+    width: 115px;
+    height: 115px;
+    object-fit: contain;
+
+    transition:
+        transform 0.35s ease,
+        filter 0.35s ease;
+}
+
+.contact-logo-link span {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    color: #b8c1ce;
+
+    transition: color 0.35s ease;
+}
+
+/* Hover Effects */
+
+.contact-logo-link:hover {
+    transform: translateY(-7px);
+}
+
+.contact-logo-link:hover img {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 12px rgba(255,255,255,0.25));
+}
+
+.contact-logo-link:hover span {
+    color: #ffffff;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .contact-logo-links {
+        gap: 40px;
+    }
+
+    .contact-logo-link img {
+        width: 90px;
+        height: 90px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
