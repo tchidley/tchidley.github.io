@@ -541,17 +541,23 @@ a.mercor-link:hover { background: #333; }
 
 /* Strong Green Hover Glow */
 
+
 .project-card:hover {
-    border-color: rgba(0, 255, 100, 0.95);
+    border-color: rgba(0, 255, 80, 1);
 
     box-shadow:
-        0 0 12px rgba(0, 255, 100, 0.35),
-        0 0 30px rgba(0, 255, 100, 0.25),
-        0 0 65px rgba(0, 255, 100, 0.16),
-        inset 0 0 18px rgba(0, 255, 100, 0.06);
+        0 0 15px rgba(0, 255, 80, 0.65),
+        0 0 35px rgba(0, 255, 80, 0.45),
+        0 0 70px rgba(0, 255, 80, 0.30),
+        0 0 110px rgba(0, 255, 80, 0.15),
+        inset 0 0 22px rgba(0, 255, 80, 0.10);
 
-    transform: translateY(-4px);
+    transform: translateY(-8px);
 }
+
+
+
+
 
 /* Clickable Animation */
 
@@ -621,5 +627,15 @@ a.mercor-link:hover { background: #333; }
         font-size: 12px;
     }
 }
+
+
+
+.projects-section .section-intro {
+    max-width: none;
+    width: 100%;
+    white-space: nowrap;
+}
+
+
 
 
