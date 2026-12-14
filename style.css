@@ -509,8 +509,6 @@ a.mercor-link:hover { background: #333; }
 
 
 
-
-
 /* =========================================
    GITHUB PROJECTS
 ========================================= */
@@ -521,121 +519,107 @@ a.mercor-link:hover { background: #333; }
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(280px, 380px)
-    );
-    gap: 28px;
+    grid-template-columns: 1fr;
+    width: 100%;
     margin-top: 35px;
 }
 
-/* Project Card */
+/* Main Project Card */
 
 .project-card {
-    display: block;
-    position: relative;
+    width: 100%;
     overflow: hidden;
-    text-decoration: none;
-    color: inherit;
-
-    background: #111820;
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    border-radius: 18px;
+    background: #080e0b;
+    border: 1px solid rgba(0, 255, 100, 0.18);
+    border-radius: 20px;
 
     transition:
-        transform 0.35s ease,
         border-color 0.35s ease,
-        box-shadow 0.35s ease;
+        box-shadow 0.35s ease,
+        transform 0.35s ease;
 }
+
+/* Strong Green Hover Glow */
 
 .project-card:hover {
-    transform: translateY(-7px);
-
-    border-color: rgba(0, 255, 100, 0.65);
+    border-color: rgba(0, 255, 100, 0.95);
 
     box-shadow:
-        0 12px 35px rgba(0, 255, 100, 0.12),
-        0 0 18px rgba(0, 255, 100, 0.06);
+        0 0 12px rgba(0, 255, 100, 0.35),
+        0 0 30px rgba(0, 255, 100, 0.25),
+        0 0 65px rgba(0, 255, 100, 0.16),
+        inset 0 0 18px rgba(0, 255, 100, 0.06);
+
+    transform: translateY(-4px);
 }
 
-/* GIF Image */
+/* Clickable Animation */
+
+.project-image-link {
+    display: block;
+    width: 100%;
+    cursor: pointer;
+}
 
 .project-image {
     width: 100%;
     overflow: hidden;
     background: #000;
+    aspect-ratio: 21 / 9;
 }
 
 .project-image img {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    height: 100%;
     object-fit: cover;
 
     transition: transform 0.5s ease;
 }
 
-.project-card:hover .project-image img {
-    transform: scale(1.04);
+.project-image-link:hover img {
+    transform: scale(1.025);
 }
 
-/* Project Information */
+/* Project Description Along Bottom */
 
 .project-content {
-    padding: 24px;
-}
-
-.project-category {
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    color: #00d878;
-    margin-bottom: 12px;
+    padding: 18px 26px 20px;
+    text-align: left;
 }
 
 .project-content h3 {
-    font-size: 23px;
-    margin-bottom: 10px;
+    font-size: 19px;
+    margin: 0 0 5px;
+    color: #ffffff;
 }
 
 .project-content p {
-    font-size: 14px;
-    line-height: 1.7;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
     color: #aab5c5;
-}
-
-.project-link {
-    display: inline-block;
-    margin-top: 16px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: #00e879;
-}
-
-.project-link span {
-    display: inline-block;
-    transition: transform 0.3s ease;
-}
-
-.project-card:hover .project-link span {
-    transform: translate(4px, -3px);
-}
-
-/* Keyboard Accessibility */
-
-.project-card:focus-visible {
-    outline: 2px solid #00e879;
-    outline-offset: 4px;
 }
 
 /* Mobile Layout */
 
 @media (max-width: 600px) {
-    .projects-grid {
-        grid-template-columns: 1fr;
+
+    .project-image {
+        aspect-ratio: 16 / 9;
+    }
+
+    .project-content {
+        padding: 16px 18px 18px;
+    }
+
+    .project-content h3 {
+        font-size: 17px;
+    }
+
+    .project-content p {
+        font-size: 12px;
     }
 }
-
-
 
 
