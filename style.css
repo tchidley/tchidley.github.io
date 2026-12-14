@@ -563,9 +563,9 @@ a.mercor-link:hover { background: #333; }
 
 .project-image {
     width: 100%;
+    height: 180px;
     overflow: hidden;
     background: #000;
-    aspect-ratio: 21 / 9;
 }
 
 .project-image img {
