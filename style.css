@@ -589,10 +589,20 @@ a.mercor-link:hover { background: #333; }
 
 /* Project Description Along Bottom */
 
+
 .project-content {
+    display: flex;
+    align-items: center;
+    gap: 25px;
     padding: 18px 26px 20px;
     text-align: left;
 }
+
+
+
+
+
+
 
 .project-content h3 {
     font-size: 19px;
