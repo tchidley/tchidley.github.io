@@ -511,4 +511,131 @@ a.mercor-link:hover { background: #333; }
 
 
 
+/* =========================================
+   GITHUB PROJECTS
+========================================= */
+
+.projects-section {
+    position: relative;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(280px, 380px)
+    );
+    gap: 28px;
+    margin-top: 35px;
+}
+
+/* Project Card */
+
+.project-card {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+
+    background: #111820;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 18px;
+
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+
+    border-color: rgba(0, 255, 100, 0.65);
+
+    box-shadow:
+        0 12px 35px rgba(0, 255, 100, 0.12),
+        0 0 18px rgba(0, 255, 100, 0.06);
+}
+
+/* GIF Image */
+
+.project-image {
+    width: 100%;
+    overflow: hidden;
+    background: #000;
+}
+
+.project-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.04);
+}
+
+/* Project Information */
+
+.project-content {
+    padding: 24px;
+}
+
+.project-category {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #00d878;
+    margin-bottom: 12px;
+}
+
+.project-content h3 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.project-content p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #aab5c5;
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #00e879;
+}
+
+.project-link span {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover .project-link span {
+    transform: translate(4px, -3px);
+}
+
+/* Keyboard Accessibility */
+
+.project-card:focus-visible {
+    outline: 2px solid #00e879;
+    outline-offset: 4px;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 600px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
 
