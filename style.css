@@ -764,5 +764,9 @@ a.mercor-link:hover { background: #333; }
 
 
 
+/* EXTRA SPACE BELOW THE PROJECT CARDS */
 
+.projects-grid {
+    margin-bottom: 80px;
+}
 
