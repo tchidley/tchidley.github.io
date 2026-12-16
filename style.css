@@ -750,7 +750,17 @@ a.mercor-link:hover { background: #333; }
 
 
 
+/* =========================================
+   GITHUB PROJECTS — SPACING ADJUSTMENTS
+========================================= */
 
+.projects-section {
+    padding-bottom: 100px;
+}
+
+.projects-grid {
+    gap: 40px;
+}
 
 
 
