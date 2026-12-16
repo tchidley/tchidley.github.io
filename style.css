@@ -770,3 +770,36 @@ a.mercor-link:hover { background: #333; }
     margin-bottom: 80px;
 }
 
+
+
+
+/* ========================================
+   CHEMMY TABLES CARD HOVER GLOW
+======================================== */
+
+.chemmy-tables-card {
+  transition: transform 0.35s ease,
+              border-color 0.35s ease,
+              box-shadow 0.35s ease,
+              background 0.35s ease;
+}
+
+.chemmy-tables-card:hover {
+  transform: translateY(-12px);
+
+  border-color: rgba(255, 210, 100, 0.95);
+
+  background: rgba(212, 175, 55, 0.075);
+
+  box-shadow:
+    0 0 12px rgba(212, 175, 55, 0.25),
+    0 0 30px rgba(212, 175, 55, 0.22),
+    0 0 65px rgba(212, 175, 55, 0.12),
+    0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+
+
+
+
+
