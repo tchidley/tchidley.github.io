@@ -679,6 +679,9 @@ a.mercor-link:hover { background: #333; }
    CONTACT LOGO LINKS
 ========================================= */
 
+
+
+
 .contact-logo-links {
     display: flex;
     justify-content: center;
@@ -700,8 +703,8 @@ a.mercor-link:hover { background: #333; }
 }
 
 .contact-logo-link img {
-    width: 115px;
-    height: 115px;
+    width: 135px;
+    height: 135px;
     object-fit: contain;
 
     transition:
@@ -715,7 +718,9 @@ a.mercor-link:hover { background: #333; }
     font-weight: 600;
     color: #b8c1ce;
 
-    transition: color 0.35s ease;
+    transition:
+        color 0.35s ease,
+        text-shadow 0.35s ease;
 }
 
 /* Hover Effects */
@@ -725,12 +730,17 @@ a.mercor-link:hover { background: #333; }
 }
 
 .contact-logo-link:hover img {
-    transform: scale(1.08);
-    filter: drop-shadow(0 0 12px rgba(255,255,255,0.25));
+    transform: scale(1.10);
+
+    filter:
+        drop-shadow(0 0 7px rgba(0, 180, 255, 0.85))
+        drop-shadow(0 0 16px rgba(0, 180, 255, 0.65))
+        drop-shadow(0 0 28px rgba(0, 180, 255, 0.4));
 }
 
 .contact-logo-link:hover span {
-    color: #ffffff;
+    color: #00b4ff;
+    text-shadow: 0 0 10px rgba(0, 180, 255, 0.65);
 }
 
 /* Mobile */
@@ -741,10 +751,16 @@ a.mercor-link:hover { background: #333; }
     }
 
     .contact-logo-link img {
-        width: 90px;
-        height: 90px;
+        width: 100px;
+        height: 100px;
     }
 }
+
+
+
+
+
+
 
 
 
