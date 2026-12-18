@@ -545,29 +545,36 @@
                       >
                   
                      <!-- 【entity-Lamborghini¦canonical_name=Lamborghini】 Wordmark -->
+
+
                     <style>
-                      .【entity-lamborghini¦canonical_name=Lamborghini】-wordmark {
-                        flex: 1.6;
+                      .lamborghini-wordmark {
+                        flex: 1.15;
                         width: 0;
-                        max-height: 220px;
+                        max-width: 48%;
+                        max-height: 130px;
                         object-fit: contain;
-                        transform: translateY(8px);
+                        transform: translateY(14px);
                         transition: filter 0.35s ease, transform 0.35s ease;
                       }
                     
-                      .project-image-link:hover .【entity-lamborghini¦canonical_name=Lamborghini】-wordmark,
-                      .project-image-link:focus-visible .【entity-lamborghini¦canonical_name=Lamborghini】-wordmark {
+                      .project-card:hover .lamborghini-wordmark,
+                      .project-card:focus-within .lamborghini-wordmark {
                         filter:
                           hue-rotate(-95deg)
-                          saturate(1.6)
-                          brightness(1.12)
+                          saturate(1.8)
+                          brightness(1.15)
                           drop-shadow(0 0 6px rgba(0, 255, 110, 0.95))
                           drop-shadow(0 0 18px rgba(0, 255, 110, 0.75))
                           drop-shadow(0 0 38px rgba(0, 255, 110, 0.45));
-                        transform: translateY(8px) scale(1.03);
+                        transform: translateY(14px) scale(1.03);
                       }
                     </style>
                     
+                    
+
+
+                      
                     <img
                       class="lamborghini-wordmark"
                       src="images/lamborghini-letters-chrome.png"
