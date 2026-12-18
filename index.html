@@ -723,7 +723,7 @@
       .pixel-grid-box {
         position: relative;
         overflow: hidden;
-        margin-top: 32px;
+        margin-top: 18px;
         padding: 0;
         min-height: 280px;
         border-radius: 24px;
@@ -844,8 +844,8 @@
 
               const [red, green, blue] = p.color;
               if (p.energy > 0.03) {
-                const size = 2 + p.energy * 3;
-                ctx.fillStyle = `rgba(${red},${green},${blue},${0.25 + p.energy * 0.75})`;
+                const size = 2 + p.energy * 5;
+                ctx.fillStyle = `rgba(${red},${green},${blue},${0.5 + p.energy * 0.6})`;
                 ctx.fillRect(p.x - size/2, p.y - size/2, size, size);
               } else {
                 ctx.fillStyle = "rgba(255,255,255,0.08)";
