@@ -535,6 +535,7 @@
                   
                       <!-- Lamborghini Shield -->
                       <img
+                        class="lamborghini-shield-left"
                         src="images/lamborghini-logo-transparent.png"
                         alt="Lamborghini shield logo"
                         style="
@@ -567,8 +568,26 @@
                           drop-shadow(0 0 6px rgba(0, 255, 110, 0.95))
                           drop-shadow(0 0 18px rgba(0, 255, 110, 0.75))
                           drop-shadow(0 0 38px rgba(0, 255, 110, 0.45));
-                        transform: translateY(14px) scale(1.03);
+                        transform: translateY(14px) scale(1.08);
                       }
+                                        
+                      .【entity-lamborghini¦canonical_name=Lamborghini】-shield-left,
+                      .【entity-lamborghini¦canonical_name=Lamborghini】-shield-right {
+                        transition: transform 0.35s ease;
+                      }
+                      
+                      .project-card:hover .【entity-lamborghini¦canonical_name=Lamborghini】-shield-left {
+                        transform: translateX(14px);
+                      }
+                      
+                      .project-card:hover .【entity-lamborghini¦canonical_name=Lamborghini】-shield-right {
+                        transform: translateX(-14px);
+                      }        
+                    
+                    
+                    
+                    
+                    
                     </style>
                     
                     
@@ -584,7 +603,10 @@
 
                       <!-- Right Lamborghini Shield -->
                       <img
+                        class="lamborghini-shield-right"
                         src="images/lamborghini-logo-transparent.png"
+
+                        
                         alt="Lamborghini shield logo"
                         style="
                           width: 23%;
