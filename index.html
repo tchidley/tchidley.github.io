@@ -718,48 +718,68 @@
         </section>
       </main>
 
-      <style>
-        .pixel-grid-box {
-          position: relative;
-          overflow: hidden;
-          margin-top: 48px;
-          padding: 0px;
-          min-height: 280px;
-          display: flex;
-          flex-direction: column;
-          justify-content: flex-end;      
-          border-radius: 24px;
-          border: 1px solid rgba(0, 255, 110, 0.35);
-          background: #0b0e14;
-          cursor: pointer;
-          transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-        }
 
-        /* Green glow + pop up when mouse is anywhere over the box */
-        .pixel-grid-box:hover {
-          transform: translateY(-12px);
-          border-color: rgba(0, 255, 110, 0.95);
-          box-shadow:
-            0 0 12px rgba(0, 255, 110, 0.65),
-            0 0 34px rgba(0, 255, 110, 0.45),
-            0 18px 45px rgba(0, 255, 110, 0.22);
-        }
+    <style>
+      .pixel-grid-box {
+        position: relative;
+        overflow: hidden;
+        margin-top: 32px;
+        padding: 0;
+        min-height: 280px;
+        border-radius: 24px;
+        border: 1px solid rgba(0, 255, 110, 0.35);
+        background: #0b0e14;
+        cursor: pointer;
+        transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      }
+    
+      .pixel-grid-box:hover {
+        transform: translateY(-12px);
+        border-color: rgba(0, 255, 110, 0.95);
+        box-shadow:
+          0 0 12px rgba(0, 255, 110, 0.65),
+          0 0 34px rgba(0, 255, 110, 0.45),
+          0 18px 45px rgba(0, 255, 110, 0.22);
+      }
+    
+      #pixelGridCanvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+    
+      /* Bottom text bar - solid, no interactive stuff in here */
+      .pixel-grid-content {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 72px;
+        z-index: 2;
+        pointer-events: none;
+        background: #12161f;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 0 34px;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+    
+      .pixel-grid-content h3 {
+        margin: 0;
+        white-space: nowrap;
+      }
+    
+      .pixel-grid-content p {
+        margin: 0;
+      }
+    </style>
 
-        #pixelGridCanvas {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          display: block;
-        }
 
-        .pixel-grid-content {
-          position: relative;
-          z-index: 1;
-          pointer-events: none;
-        }
-      </style>
 
+      
       <script>
         (() => {
           const box = document.getElementById("pixelGridBox");
