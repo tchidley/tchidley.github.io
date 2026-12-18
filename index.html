@@ -641,7 +641,140 @@
             </div>
           
     
+          <!-- INTERACTIVE PIXEL GRID TEXT BOX -->
+          <div class="pixel-grid-box reveal" id="pixelGridBox">
+            <canvas id="pixelGridCanvas"></canvas>
+            <div class="pixel-grid-content">
+              <h3>Interactive Pixel Grid:</h3>
+              <p>
+                Move your mouse to light up the grid. Click for a ripple,
+                or double-click for a double wave.
+              </p>
+            </div>
+          </div>
 
+        </section>
+      </main>
+
+      <style>
+        .pixel-grid-box {
+          position: relative;
+          overflow: hidden;
+          margin-top: 28px;
+          padding: 34px;
+          min-height: 220px;
+          border-radius: 24px;
+          border: 1px solid rgba(0, 255, 110, 0.35);
+          background: #0b0e14;
+          cursor: pointer;
+          transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        /* Green glow + pop up when mouse is anywhere over the box */
+        .pixel-grid-box:hover {
+          transform: translateY(-12px);
+          border-color: rgba(0, 255, 110, 0.95);
+          box-shadow:
+            0 0 12px rgba(0, 255, 110, 0.65),
+            0 0 34px rgba(0, 255, 110, 0.45),
+            0 18px 45px rgba(0, 255, 110, 0.22);
+        }
+
+        #pixelGridCanvas {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          display: block;
+        }
+
+        .pixel-grid-content {
+          position: relative;
+          z-index: 1;
+          pointer-events: none;
+        }
+      </style>
+
+      <script>
+        (() => {
+          const box = document.getElementById("pixelGridBox");
+          const canvas = document.getElementById("pixelGridCanvas");
+          const ctx = canvas.getContext("2d");
+          const spacing = 14;
+          const palette = [[88,166,255],[163,113,247],[217,119,87],[52,211,153],[56,189,248]];
+          let mouse = { x: -9999, y: -9999 }, pixels = [], ripples = [], clickTimer = null;
+
+          function buildGrid() {
+            const r = box.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+            canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            pixels = [];
+            for (let x = spacing/2; x < r.width; x += spacing)
+              for (let y = spacing/2; y < r.height; y += spacing)
+                pixels.push({ x, y, energy: 0,
+                  color: palette[(Math.floor(x/spacing) + Math.floor(y/spacing)) % palette.length] });
+          }
+
+          function pos(e) {
+            const r = box.getBoundingClientRect();
+            return { x: e.clientX - r.left, y: e.clientY - r.top };
+          }
+
+          box.addEventListener("mousemove", e => mouse = pos(e));
+          box.addEventListener("mouseleave", () => mouse = { x: -9999, y: -9999 });
+
+          // Single click = 1 ripple (delayed slightly so double-click can cancel it)
+          box.addEventListener("click", e => {
+            const p = pos(e);
+            clearTimeout(clickTimer);
+            clickTimer = setTimeout(() =>
+              ripples.push({ ...p, start: performance.now(), strength: 1 }), 230);
+          });
+
+          // Double click = bigger, 2 waves
+          box.addEventListener("dblclick", e => {
+            clearTimeout(clickTimer);
+            const p = pos(e), now = performance.now();
+            ripples.push({ ...p, start: now, strength: 1.35 });
+            ripples.push({ ...p, start: now + 180, strength: 1.1 });
+          });
+
+          function render(now) {
+            const r = box.getBoundingClientRect();
+            ctx.clearRect(0, 0, r.width, r.height);
+            ripples = ripples.filter(w => now - w.start < 1100);
+
+            for (const p of pixels) {
+              const dist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+              if (dist < 120) p.energy = Math.max(p.energy, 1 - dist / 120);
+              else p.energy *= 0.92;
+
+              for (const w of ripples) {
+                const age = (now - w.start) / 1000;
+                if (age < 0) continue;
+                const waveRadius = age * 420; // speed of ripple
+                const ring = Math.abs(Math.hypot(p.x - w.x, p.y - w.y) - waveRadius);
+                if (ring < 42) p.energy = Math.max(p.energy, (1 - ring / 42) * w.strength * (1 - age / 1.1));
+              }
+
+              const [red, green, blue] = p.color;
+              if (p.energy > 0.03) {
+                const size = 2 + p.energy * 3;
+                ctx.fillStyle = `rgba(${red},${green},${blue},${0.25 + p.energy * 0.75})`;
+                ctx.fillRect(p.x - size/2, p.y - size/2, size, size);
+              } else {
+                ctx.fillStyle = "rgba(255,255,255,0.08)";
+                ctx.fillRect(p.x - 1, p.y - 1, 2, 2);
+              }
+            }
+            requestAnimationFrame(render);
+          }
+
+          buildGrid();
+          addEventListener("resize", buildGrid);
+          requestAnimationFrame(render);
+        })();
+      </script>
 
           
 
