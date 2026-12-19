@@ -376,17 +376,120 @@
           </div>
         </section>
 
-        <section class="content-section" id="achievements">
+             <section class="content-section" id="achievements">
           <div class="section-heading reveal">
             <p class="eyebrow">07 / RECOGNITION</p>
             <h2>Certifications <span>& Achievements</span></h2>
             <p class="section-intro">A dedicated gallery for academic credentials, certificates, awards and volunteering.</p>
           </div>
           <div class="glass-panel reveal achievements-card">
-            <p>Certificates and achievement images will be organized into a consistent gallery in a later development stage.</p>
+            <div class="cert-grid">
+              <a class="cert-card" href="images/certificates/micro1-ai-training-specialist.pdf" target="_blank" rel="noopener noreferrer">
+                <span>AI Training Specialist (Chemistry)</span>
+                <small>micro1 · Feb 19, 2026</small>
+              </a>
+
+              <a class="cert-card" href="images/certificates/mercor-shaping-safe-aligned-ai.png" target="_blank" rel="noopener noreferrer">
+                <img src="images/certificates/mercor-shaping-safe-aligned-ai.png" alt="Shaping Safe and Aligned AI certificate">
+                <span>Shaping Safe and Aligned AI</span>
+                <small>Mercor · Dec 17, 2026</small>
+              </a>
+
+              <a class="cert-card" href="images/certificates/【entity-microsoft¦canonical_name=Microsoft】-introduction-to-git.png" target="_blank" rel="noopener noreferrer">
+                <img src="images/certificates/【entity-microsoft¦canonical_name=Microsoft】-introduction-to-git.png" alt="Introduction to Git certificate">
+                <span>Introduction to Git</span>
+                <small>【entity-Microsoft¦canonical_name=Microsoft】 · Nov 20, 2026</small>
+              </a>
+
+              <a class="cert-card" href="images/certificates/mercor-mastering-model-mechanics.png" target="_blank" rel="noopener noreferrer">
+                <img src="images/certificates/mercor-mastering-model-mechanics.png" alt="Mastering Model Mechanics certificate">
+                <span>Mastering Model Mechanics</span>
+                <small>Mercor · Nov 5, 2026</small>
+              </a>
+
+              <a class="cert-card" href="images/certificates/mercor-introduction-to-agents.png" target="_blank" rel="noopener noreferrer">
+                <img src="images/certificates/mercor-introduction-to-agents.png" alt="Introduction to Agents certificate">
+                <span>Introduction to Agents</span>
+                <small>Mercor · Sep 22, 2026</small>
+              </a>
+
+              <a class="cert-card" href="images/certificates/anthropic-teaching-ai-fluency.png" target="_blank" rel="noopener noreferrer">
+                <img src="images/certificates/anthropic-teaching-ai-fluency.png" alt="Teaching the AI Fluency Framework certificate">
+                <span>Teaching the AI Fluency Framework</span>
+                <small>Anthropic</small>
+              </a>
+
+              <a class="cert-card" href="images/certificates/anthropic-ai-capabilities-limitations.png" target="_blank" rel="noopener noreferrer">
+                <img src="images/certificates/anthropic-ai-capabilities-limitations.png" alt="AI Capabilities and Limitations certificate">
+                <span>AI Fluency: AI Capabilities &amp; Limitations</span>
+                <small>Anthropic</small>
+              </a>
+
+              <a class="cert-card" href="images/certificates/anthropic-ai-fluency-foundations.png" target="_blank" rel="noopener noreferrer">
+                <img src="images/certificates/anthropic-ai-fluency-foundations.png" alt="AI Fluency Framework and Foundations certificate">
+                <span>AI Fluency: Framework &amp; Foundations</span>
+                <small>Anthropic</small>
+              </a>
+
+              <a class="cert-card" href="images/certificates/linkedin-practical-github-actions.pdf" target="_blank" rel="noopener noreferrer">
+                <span>Practical GitHub Actions</span>
+                <small>LinkedIn Learning</small>
+              </a>
+            </div>
           </div>
         </section>
 
+        <style>
+          .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+          }
+
+          .cert-card {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 12px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.03);
+            color: inherit;
+            text-decoration: none;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+          }
+
+          .cert-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 255, 110, 0.7);
+            box-shadow: 0 0 18px rgba(0, 255, 110, 0.25);
+          }
+
+          .cert-card img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+          }
+
+          .cert-card span {
+            font-weight: 700;
+            font-size: 0.95rem;
+          }
+
+          .cert-card small {
+            opacity: 0.65;
+          }
+
+          @media (max-width: 700px) {
+            .cert-grid {
+              grid-template-columns: repeat(2, 1fr);
+            }
+          }
+        </style>
+
+        
         <section class="content-section" id="chemmy">
           <div class="section-heading reveal">
             <p class="eyebrow">08 / CREATIVE PROJECT</p>
