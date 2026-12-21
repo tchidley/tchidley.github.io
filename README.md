@@ -11,7 +11,7 @@
 *Computational chemistry, Python, and artificial intelligence —*
 *where molecules meet machine learning.*
 
-# **Website:** [tchidley.github.io](https://tchidley.github.io) | **GitHub:** [github.com/tchidley](https://github.com/tchidley)
+## **Website:** [tchidley.github.io](https://tchidley.github.io) | **GitHub:** [github.com/tchidley](https://github.com/tchidley)
 
 🟢 **Interactive** &nbsp;·&nbsp; 🔵 **Academic** &nbsp;·&nbsp; 🟡 **Professional**
 
