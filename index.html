@@ -286,16 +286,34 @@
             <p class="eyebrow">08 / BUILDING &amp; EXPERIMENTING</p>
             <h2>Python <span>&amp; GitHub Projects</span></h2>
           </div>
+
+
+
           <div class="glass-panel reveal">
             <p>Project showcases will be added here as individual examples, with descriptions, screenshots and links to their source code.</p>
           </div>
 <div class="projects-grid reveal">
             <div class="project-card">
-              <a class="project-image-link" href="https://github.com/tchidley/matrix-effect" target="_blank" rel="noopener noreferrer" aria-label="View Matrix Effect GitHub repository">
-                <div class="project-image"><img src="https://raw.githubusercontent.com/tchidley/matrix-effect/main/demo.gif" alt="Animated green Matrix digital rain effect" loading="lazy"></div>
-              </a>
+              <div style="position:relative">
+                <a class="project-image-link" href="https://github.com/tchidley/matrix-effect" target="_blank" rel="noopener noreferrer" aria-label="View Matrix Effect GitHub repository">
+                  <div class="project-image"><img id="matrixGif" src="https://raw.githubusercontent.com/tchidley/matrix-effect/main/demo.gif" alt="Animated green Matrix digital rain effect" loading="lazy" style="transition:filter .35s ease"></div>
+                </a>
+                <div style="position:absolute;right:10px;bottom:10px;z-index:3;display:flex;gap:6px">
+                  <button type="button" class="matrix-color" data-filter="grayscale(1) brightness(1.9)" aria-label="White" style="width:14px;height:14px;padding:0;border:1px solid rgba(255,255,255,.6);border-radius:3px;background:#fff;cursor:pointer"></button>
+                  <button type="button" class="matrix-color" data-filter="hue-rotate(185deg)" aria-label="Pink" style="width:14px;height:14px;padding:0;border:1px solid rgba(255,255,255,.6);border-radius:3px;background:#ff50c8;cursor:pointer"></button>
+                  <button type="button" class="matrix-color" data-filter="hue-rotate(115deg)" aria-label="Blue" style="width:14px;height:14px;padding:0;border:1px solid rgba(255,255,255,.6);border-radius:3px;background:#00c8ff;cursor:pointer"></button>
+                  <button type="button" class="matrix-color" data-filter="none" aria-label="Green" style="width:14px;height:14px;padding:0;border:1px solid rgba(255,255,255,.6);border-radius:3px;background:#00ff6e;cursor:pointer"></button>
+                </div>
+              </div>
               <div class="project-content"><h3>Matrix Effect:</h3><p>The iconic Matrix digital rain effect, featuring cascading green characters and a terminal-inspired visual experience.</p></div>
             </div>
+            <script>
+              document.querySelectorAll(".matrix-color").forEach(btn => {
+                btn.addEventListener("click", () => {
+                  document.getElementById("matrixGif").style.filter = btn.dataset.filter;
+                });
+              });
+            </script>
             <div class="project-card">
               <a class="project-image-link" href="https://github.com/tchidley/interactive-pixel-painter" target="_blank" rel="noopener noreferrer" aria-label="View Interactive Pixel Painter GitHub repository">
                 <div class="project-image"><iframe src="https://tchidley.github.io/interactive-pixel-painter/" title="Interactive Pixel Painter preview" loading="lazy" style="width:100%;height:100%;border:none;pointer-events:auto;"></iframe></div>
@@ -303,6 +321,8 @@
               <div class="project-content"><h3>Interactive Pixel Painter:</h3><p>An interactive JavaScript pixel painter featuring a mouse-following Chemmy T logo, glowing pixel trails, and bounce animations.</p></div>
             </div>
             <div class="project-card">
+
+          
               <a class="project-image-link" href="https://tchidley.github.io/lamborghini-interactive-experience/" target="_blank" rel="noopener noreferrer" aria-label="Launch Lamborghini Interactive Experience">
                 <div class="project-image">
                   <div style="display:flex;align-items:center;justify-content:center;gap:18px;width:100%;height:100%;padding:15px;">
