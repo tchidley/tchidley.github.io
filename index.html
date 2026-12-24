@@ -340,6 +340,24 @@
               </a>
               <div class="project-content"><h3>Lamborghini Interactive Experience:</h3><p>An interactive automotive experience featuring clickable keyboard controls, working headlights, and more.</p></div>
             </div>
+
+              <div class="project-content"><h3>Lamborghini Interactive Experience:</h3><p>An interactive automotive experience featuring clickable keyboard controls, working headlights, and more.</p></div>
+            </div>
+
+            <!-- LAMBORGHINI SYMMETRY SHOOTER -->
+            <div class="project-card symmetry-card">
+              <iframe src="lamborghini-symmetry.html" title="Lamborghini Symmetry Shooter" loading="lazy"></iframe>
+              <div class="symmetry-label">
+                <h3>Lamborghini Symmetry Shooter:</h3>
+                <p>Hover to play. Mirrored Fenomeno vs Revuelto — click to shoot, Q slow time, E spin laser, F force field.</p>
+              </div>
+            </div>
+
+            <div class="pixel-grid-box reveal" id="pixelGridBox">
+
+
+
+            
             <div class="pixel-grid-box reveal" id="pixelGridBox">
               <canvas id="pixelGridCanvas"></canvas>
               <div class="pixel-grid-content">
@@ -361,6 +379,19 @@
         .glass-panel{border-radius:24px;overflow:hidden}
         .mercor-row{display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap}
         .mercor-video{flex:0 1 480px;max-width:480px;width:100%;border-radius:24px;display:block}
+
+
+        .symmetry-card{grid-column:1/-1;position:relative;height:280px;overflow:hidden;padding:0;transition:height .45s ease,transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+        .symmetry-card iframe{width:100%;height:100%;border:0;display:block;pointer-events:none}
+        .symmetry-card:hover,.symmetry-card:focus-within{height:640px;transform:translateY(-12px);border-color:rgba(0,255,110,.95);box-shadow:0 0 12px rgba(0,255,110,.65),0 0 34px rgba(0,255,110,.45),0 18px 45px rgba(0,255,110,.22)}
+        .symmetry-card:hover iframe,.symmetry-card:focus-within iframe{pointer-events:auto}
+        .symmetry-label{position:absolute;left:0;right:0;bottom:0;z-index:2;pointer-events:none;background:#12161f;border-top:1px solid rgba(255,255,255,.12);padding:14px 34px;display:flex;align-items:center;gap:22px;transition:opacity .3s ease}
+        .symmetry-label h3{margin:0;white-space:nowrap}
+        .symmetry-label p{margin:0}
+        .symmetry-card:hover .symmetry-label,.symmetry-card:focus-within .symmetry-label{opacity:0}
+
+
+        
       </style>
 
       <script>
