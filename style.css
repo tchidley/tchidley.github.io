@@ -848,4 +848,49 @@ a.mercor-link:hover { background: #333; }
 
 
 
+.symmetry-card {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+  transition: height 0.45s ease, transform 0.45s ease, box-shadow 0.45s ease;
+  z-index: 1;
+}
+
+.symmetry-card iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.symmetry-card:hover,
+.symmetry-card:focus-within {
+  height: 640px;
+  transform: translateY(-12px);
+  box-shadow: 0 0 35px rgba(32, 255, 90, 0.45);
+  z-index: 10;
+}
+
+.symmetry-card:hover iframe,
+.symmetry-card:focus-within iframe {
+  pointer-events: auto;
+}
+
+@media (max-width: 700px) {
+  .symmetry-card:hover,
+  .symmetry-card:focus-within {
+    height: 520px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
 
