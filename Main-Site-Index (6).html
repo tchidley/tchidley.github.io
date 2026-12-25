@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="The professional portfolio of Tristan Chidley: chemistry, scientific research, artificial intelligence, Python and technology." />
+    <meta name="theme-color" content="#090807" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <title>Tristan Chidley | Chemistry, AI &amp; Technology</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* Colour-coded themes: Gold = brand, Blue = academic/professional, Green = code/interactive.
+         Every box: 0.35s ease, translateY(-12px) hover (cert inners -14px). Corners 24/16/12. */
+      #about .glass-panel { border-radius:24px; transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+      #about .glass-panel:hover { transform:translateY(-12px); border-color:rgba(56,189,248,.95); box-shadow:0 0 12px rgba(56,189,248,.85),0 0 34px rgba(56,189,248,.65),0 18px 45px rgba(56,189,248,.35); }
+      .university-flip-card .flip-front, .university-flip-card .flip-back { border:none; box-shadow:none; }
+      .university-flip-card .flip-front img { filter:drop-shadow(0 0 3px rgba(56,189,248,.95)) drop-shadow(0 0 7px rgba(56,189,248,.75)) drop-shadow(0 0 12px rgba(56,189,248,.45)); transition:filter .35s ease; }
+      .university-flip-card:hover .flip-front img { filter:drop-shadow(0 0 4px rgba(125,211,252,1)) drop-shadow(0 0 10px rgba(56,189,248,.90)) drop-shadow(0 0 16px rgba(56,189,248,.55)); }
+      .university-flip-card .flip-back img { border-radius:12px; box-shadow:0 0 6px rgba(56,189,248,.80),0 0 14px rgba(56,189,248,.45); }
+      #experience .timeline-card { border-radius:24px; transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+      #experience .timeline-card:hover { transform:translateY(-12px); border-color:rgba(56,189,248,.95); box-shadow:0 0 12px rgba(56,189,248,.85),0 0 34px rgba(56,189,248,.65),0 18px 45px rgba(56,189,248,.35); }
+      #achievements .achievements-card { border-radius:24px; border:2px solid rgba(250,204,21,.95); box-shadow:0 0 16px rgba(250,204,21,.65),0 0 44px rgba(250,204,21,.40),0 0 80px rgba(250,204,21,.22); transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+      #achievements .achievements-card:hover { transform:translateY(-12px); border-color:rgba(253,224,71,1); box-shadow:0 0 22px rgba(250,204,21,.90),0 0 60px rgba(250,204,21,.60),0 0 110px rgba(250,204,21,.35); }
+      #achievements .cert-card { border:1px solid rgba(56,189,248,.80); border-radius:16px; box-shadow:0 0 10px rgba(56,189,248,.55),0 0 26px rgba(56,189,248,.35); transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+      #achievements .cert-card img { filter:drop-shadow(0 0 6px rgba(56,189,248,.50)); }
+      #achievements .cert-card:hover { transform:translateY(-14px); border-color:rgba(125,211,252,1); box-shadow:0 0 16px rgba(56,189,248,.95),0 0 40px rgba(56,189,248,.70),0 16px 40px rgba(56,189,248,.35); }
+      #python .glass-panel { border-radius:24px; transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+      #python .glass-panel:hover { transform:translateY(-12px); border-color:rgba(0,255,110,.95); box-shadow:0 0 12px rgba(0,255,110,.65),0 0 34px rgba(0,255,110,.45),0 18px 45px rgba(0,255,110,.22); }
+      #chemmy .chemmy-tables-card { border-radius:24px; transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+      #chemmy .chemmy-tables-card:hover { transform:translateY(-12px); border-color:rgba(250,204,21,.95); box-shadow:0 0 12px rgba(250,204,21,.75),0 0 34px rgba(250,204,21,.50),0 18px 45px rgba(250,204,21,.28); }
+      #python .project-card { border-radius:24px; transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+      #python .project-card:hover { transform:translateY(-12px); border-color:rgba(0,255,110,.95); box-shadow:0 0 12px rgba(0,255,110,.65),0 0 34px rgba(0,255,110,.45),0 18px 45px rgba(0,255,110,.22); }
+      #education-journey .education-container { border-radius:24px; border:2px solid rgba(56,189,248,.95); box-shadow:0 0 12px rgba(56,189,248,.85),0 0 34px rgba(56,189,248,.65),0 18px 45px rgba(56,189,248,.35); overflow:hidden; }
+      #education-journey .education-banner { border-radius:24px; display:block; }
+      #python .projects-grid { margin-top:24px; }
+      /* FORCE-PUB-6X1 */
+      #research .publication-list { display:grid !important; grid-template-columns:1fr !important; gap:24px !important; }
+      #research .pub-wide-card { width:100% !important; max-width:none !important; }
+      #research .pub-wide-card:hover { transform:translateY(-12px); border-color:rgba(56,189,248,.95); box-shadow:0 0 12px rgba(56,189,248,.65),0 0 34px rgba(56,189,248,.45),0 18px 45px rgba(56,189,248,.22); }
+    </style>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="#home" aria-label="Tristan Chidley home">
+          <img src="images/chemmy-t-logo.png" alt="Metallic gold T logo" class="brand-logo" />
+          <span class="brand-name">TRISTAN <strong>CHIDLEY</strong></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#home">Home</a><a href="#about">About</a><a href="#education">Education</a><a href="#research">Publications</a><a href="#experience">Experience</a><a href="#achievements">Achievements</a><a href="#chemmy">Chemmy Tables</a><a href="#contact">Contact</a><a href="#python">Python &amp; GitHub</a>
+        </nav>
+      </header>
+      <main>
+        <section class="hero" id="home">
+          <div class="hero-content reveal">
+            <p class="eyebrow"><span></span> SCIENCE &nbsp;&middot;&nbsp; INTELLIGENCE &nbsp;&middot;&nbsp; DISCOVERY</p>
+            <h1>Tristan <span>Chidley</span></h1>
+            <p class="hero-role">Chemistry&nbsp; | &nbsp;Artificial Intelligence&nbsp; | &nbsp;Technology</p>
+            <div class="gold-rule"></div>
+            <p class="hero-copy">Exploring the intersection of chemistry, scientific research, artificial intelligence and programming.</p>
+            <div class="hero-actions">
+              <a class="button button-gold" href="#research">Explore Publications</a>
+              <a class="button button-outline" href="#about">Discover My Work</a>
+              <a class="button button-outline" href="index-copy.html">2026</a>
+            </div>
+            <p class="hero-footnote">A portfolio of research, ideas and creative technology.</p>
+          </div>
+          <a class="scroll-cue" href="#about" aria-label="Scroll to About Me"><span></span> SCROLL TO EXPLORE</a>
+        </section>
+
+        <section class="content-section" id="about">
+          <div class="section-heading reveal">
+            <p class="eyebrow">01 / THE PERSON</p>
+            <h2>About <span>Me</span></h2>
+            <p class="section-intro">A chemistry background with a growing focus on artificial intelligence, programming and emerging technology.</p>
+          </div>
+          <div class="glass-panel reveal">
+            <p>I am a chemist and AI Training Specialist interested in scientific research, computational chemistry, Python and artificial intelligence. I enjoy exploring how scientific knowledge and technology can work together to solve complex problems.</p>
+          </div>
+        </section>
+
+        <section class="content-section" id="education">
+          <div class="section-heading reveal">
+            <p class="eyebrow">02 / ACADEMIC BACKGROUND</p>
+            <h2>Education</h2>
+            <p class="section-intro">Academic institutions represented in my educational background.</p>
+          </div>
+          <div class="institution-grid">
+            <div class="info-card reveal university-flip-card">
+              <div class="flip-inner">
+                <div class="flip-front"><img src="images/university_guelph_crest.png" alt="University of Guelph crest" /></div>
+                <div class="flip-back"><img src="images/degree_university_of_guelph_enhanced.png" alt="University of Guelph degree certificate" /></div>
+              </div>
+              <a href="https://www.uoguelph.ca/" target="_blank" rel="noopener noreferrer">University of Guelph</a>
+            </div>
+            <div class="info-card reveal university-flip-card">
+              <div class="flip-inner">
+                <div class="flip-front"><img src="images/western_university_crest.png" alt="Western University crest" /></div>
+                <div class="flip-back"><img src="images/degree_western_university_enhanced.png" alt="Western University degree certificate" /></div>
+              </div>
+              <a href="https://www.uwo.ca/" target="_blank" rel="noopener noreferrer">Western University</a>
+            </div>
+            <div class="info-card reveal university-flip-card">
+              <div class="flip-inner">
+                <div class="flip-front"><img src="images/university_waterloo_crest.png" alt="University of Waterloo crest" /></div>
+                <div class="flip-back"><img src="images/degree_university_of_waterloo_enhanced.png" alt="University of Waterloo PhD degree certificate" /></div>
+              </div>
+              <a href="https://uwaterloo.ca/" target="_blank" rel="noopener noreferrer">University of Waterloo</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="education-section" id="education-journey">
+          <h2>My Educational Journey</h2>
+          <p class="education-intro">My academic journey through education, science, chemistry and research.</p>
+          <div class="education-container">
+            <img src="images/education_journey.png" alt="My educational journey through seven educational institutions" class="education-banner" />
+            <a class="school-link queen" href="https://www.lkdsb.net/o/queenelizabethp/" target="_blank" rel="noopener noreferrer" aria-label="Queen Elizabeth II Public School, Petrolia"></a>
+            <a class="school-link lccvi" href="https://www.lkdsb.net/o/lccvi/" target="_blank" rel="noopener noreferrer" aria-label="Lambton Central Collegiate and Vocational Institute"></a>
+            <a class="school-link guelph" href="https://www.uoguelph.ca/" target="_blank" rel="noopener noreferrer" aria-label="University of Guelph"></a>
+            <a class="school-link wayne" href="https://wayne.edu/" target="_blank" rel="noopener noreferrer" aria-label="Wayne State University"></a>
+            <a class="school-link western" href="https://www.uwo.ca/" target="_blank" rel="noopener noreferrer" aria-label="Western University"></a>
+            <a class="school-link waterloo" href="https://uwaterloo.ca/" target="_blank" rel="noopener noreferrer" aria-label="University of Waterloo"></a>
+            <a class="school-link lambton" href="https://www.lambtoncollege.ca/" target="_blank" rel="noopener noreferrer" aria-label="Lambton College"></a>
+          </div>
+        </section>
+
+        <section class="content-section" id="research">
+          <div class="section-heading reveal">
+            <p class="eyebrow">03 / SCIENTIFIC WORK</p>
+            <h2>Research <span>&amp; Publications</span></h2>
+            <p class="section-intro">Selected publication graphics. Paper titles, journal details and publication links can be added to each card in the next content pass.</p>
+          </div>
+          <div class="publication-list reveal">
+            <article class="pub-wide-card"><div class="pub-year">2009</div><div class="pub-main">
+              <a class="pub-reaction-link" href="#" target="_blank" rel="noopener noreferrer"><img src="images/publications/2009 Publication.png" alt="2009 publication reaction" loading="lazy"></a>
+              <a class="pub-citation" href="images/publications/J._Am._Chem._Soc._2009_131_9622-9623.pdf" target="_blank" rel="noopener noreferrer">De Silva, R.A.; Wang, Q.; Chidley, T.; Appulage, D.K.; Andreana, P.R. <em>J. Am. Chem. Soc.</em> <strong>2009</strong>, <em>131</em>, 9622-9623.</a>
+            </div></article>
+            <article class="pub-wide-card"><div class="pub-year">2016</div><div class="pub-main">
+              <a class="pub-reaction-link" href="#" target="_blank" rel="noopener noreferrer"><img src="images/publications/2016 Publication.png" alt="2016 publication reaction" loading="lazy"></a>
+              <a class="pub-citation" href="images/publications/Org._Lett._2016_18_2922-2925.pdf" target="_blank" rel="noopener noreferrer">Chidley, T.; Vemula, N.; Carson, C.A.; Kerr, M.A.; Pagenkopf, B.L. <em>Org. Lett.</em> <strong>2016</strong>, <em>18</em>, 2922-2925.</a>
+            </div></article>
+            <article class="pub-wide-card"><div class="pub-year">2018</div><div class="pub-main">
+              <a class="pub-reaction-link" href="#" target="_blank" rel="noopener noreferrer"><img src="images/publications/2018 Publication.png" alt="2018 publication reaction" loading="lazy"></a>
+              <a class="pub-citation" href="images/publications/Org._Biomol._Chem._2018_16_8486-8490.pdf" target="_blank" rel="noopener noreferrer">Chidley, T.; Murphy, G.K. <em>Org. Biomol. Chem.</em>, <strong>2018</strong>, <em>16</em>, 8486-8490.</a>
+            </div></article>
+            <article class="pub-wide-card"><div class="pub-year">2019</div><div class="pub-main">
+              <a class="pub-reaction-link" href="#" target="_blank" rel="noopener noreferrer"><img src="images/publications/2019-reaction-crystal-color.png" alt="2019 publication reaction mechanism" loading="lazy"></a>
+              <a class="pub-citation" href="images/publications/Angew._Chem._Int._Ed._2019_58_16959-16965.pdf" target="_blank" rel="noopener noreferrer">Chidley, T.; Jameel, I.; Rizwan, S.; Peixoto, P.A.; Pouysegu, L.; Quideaux, S.; Hopkins, S.; Murphy, G.K. <em>Angew. Chem. Int. Ed.</em> <strong>2019</strong>, <em>58</em>, 16959-16965.</a>
+            </div></article>
+            <article class="pub-wide-card"><div class="pub-year">2020</div><div class="pub-main">
+              <a class="pub-reaction-link" href="#" target="_blank" rel="noopener noreferrer"><img src="images/publications/2020 Publication.png" alt="2020 publication reaction" loading="lazy"></a>
+              <a class="pub-citation" href="images/publications/Org._Lett._2020_22_3140-3144.pdf" target="_blank" rel="noopener noreferrer">Wu, J.; Winiarz, P.; Patel, D.; Jong, J.; Tong, D.; Chidley, T.; Vemula, N.; Pagenkopf, B.L. <em>Org. Lett.</em> <strong>2020</strong>, <em>22</em>, 3140-3144.</a>
+            </div></article>
+            <article class="pub-wide-card"><div class="pub-year">2022</div><div class="pub-main">
+              <a class="pub-reaction-link" href="#" target="_blank" rel="noopener noreferrer"><img src="images/publications/2022 Publication.png" alt="2022 publication reaction" loading="lazy"></a>
+              <a class="pub-citation" href="images/publications/Chem._Eur._J._2022_28_2022-2029.pdf" target="_blank" rel="noopener noreferrer">Montgomery, C.A.; Jameel, I.; Cuzzucoli, F.; Chidley, T.; Hopkins, W.S.; Murphy, G.K. <em>Chem. Eur. J.</em> <strong>2022</strong>, <em>28</em>, 2022-2029.</a>
+            </div></article>
+          </div>
+          <style>
+            .publication-list{display:grid;gap:24px;margin-top:28px}
+            .pub-wide-card{display:flex;overflow:hidden;border-radius:24px;border:2px solid #000;background:#fff;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+            .pub-wide-card:hover{transform:translateY(-12px);border-color:rgba(56,189,248,.95);box-shadow:0 0 12px rgba(56,189,248,.70),0 0 34px rgba(56,189,248,.50),0 18px 45px rgba(56,189,248,.25)}
+            .pub-year{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;padding:18px 14px;font-weight:700;font-size:28px;letter-spacing:4px;color:#111;background:#f3f4f6;border-right:2px solid #000;transition:background .35s ease}
+            .pub-wide-card:hover .pub-year{background:#facc15}
+            .pub-main{flex:1;display:flex;flex-direction:column}
+            .pub-reaction-link{display:block;padding:18px}
+            .pub-reaction-link img{width:100%;max-height:220px;object-fit:contain;display:block}
+            .pub-citation{display:block;padding:14px 18px;border-top:2px solid #000;color:#111;text-decoration:none}
+            .pub-citation:hover{text-decoration:underline}
+          </style>
+        </section>
+
+        <section class="content-section" id="experience">
+          <div class="section-heading reveal">
+            <p class="eyebrow">04 / CAREER</p>
+            <h2>Professional <span>Experience</span></h2>
+            <p class="section-intro">Professional roles and contributions across chemistry, AI training and related work.</p>
+          </div>
+          <article class="timeline-card reveal">
+            <span class="timeline-date">2024 &mdash; 2026</span>
+            <div>
+              <h3>AI Training Specialist (Chemistry)</h3>
+              <p class="muted">Outlier &middot; Remote</p>
+              <p>Created advanced chemistry prompts and ideal responses to support AI model training and evaluation. Contributed to chemistry-focused projects and reviewer work.</p>
+            </div>
+          </article>
+        </section>
+
+        <section id="mercor">
+          <div class="mercor-wrap">
+            <h2>My Year at Mercor &mdash; 2026</h2>
+            <div class="mercor-row">
+              <video class="mercor-video" autoplay muted loop playsinline controls>
+                <source src="videos/mercor-year-2026.mp4" type="video/mp4">
+              </video>
+              <div class="flip-card" id="mercorCard" tabindex="0" role="button" aria-label="Flip Mercor card to see the back" aria-pressed="false">
+                <div class="flip-card-inner">
+                  <div class="flip-card-front"><img src="images/mercor_flip_card.png" alt="My Year at Mercor 2026 card - Tristan C., Elite, Top 3%" /></div>
+                  <div class="flip-card-back"><img src="images/mercor_card_flip.png" alt="Back of Mercor card - floating M logo" /></div>
+                </div>
+              </div>
+            </div>
+            <a class="mercor-link" href="https://t.mercor.com/8qxMqGXmXV" target="_blank" rel="noopener">Explore Opportunities | Mercor</a>
+          </div>
+        </section>
+
+
+        <section class="content-section" id="achievements">
+          <div class="section-heading reveal">
+            <p class="eyebrow">05 / RECOGNITION</p>
+            <h2>Certifications <span>&amp; Achievements</span></h2>
+            <p class="section-intro">A dedicated gallery for academic credentials, certificates, awards and volunteering.</p>
+          </div>
+          <div class="glass-panel reveal achievements-card">
+            <div class="cert-grid">
+              <a class="cert-card" href="images/certificates/micro1-ai-training-specialist.pdf" target="_blank" rel="noopener noreferrer"><img src="images/certificates/micro1-ai-training-specialist.png" alt="AI Training Specialist certificate"><span>AI Training Specialist (Chemistry)</span><small>micro1</small></a>
+              <a class="cert-card" href="images/certificates/mercor-shaping-safe-aligned-ai.png" target="_blank" rel="noopener noreferrer"><img src="images/certificates/mercor-shaping-safe-aligned-ai.png" alt="Shaping Safe and Aligned AI certificate"><span>Shaping Safe and Aligned AI</span><small>Mercor</small></a>
+              <a class="cert-card" href="images/certificates/microsoft-introduction-to-git.png" target="_blank" rel="noopener noreferrer"><img src="images/certificates/microsoft-introduction-to-git.png" alt="Introduction to Git certificate"><span>Introduction to Git</span><small>Microsoft</small></a>
+              <a class="cert-card" href="images/certificates/mercor-mastering-model-mechanics.png" target="_blank" rel="noopener noreferrer"><img src="images/certificates/mercor-mastering-model-mechanics.png" alt="Mastering Model Mechanics certificate"><span>Mastering Model Mechanics</span><small>Mercor</small></a>
+              <a class="cert-card" href="images/certificates/mercor-introduction-to-agents.png" target="_blank" rel="noopener noreferrer"><img src="images/certificates/mercor-introduction-to-agents.png" alt="Introduction to Agents certificate"><span>Introduction to Agents</span><small>Mercor</small></a>
+              <a class="cert-card" href="images/certificates/anthropic-teaching-ai-fluency.png" target="_blank" rel="noopener noreferrer"><img src="images/certificates/anthropic-teaching-ai-fluency.png" alt="Teaching the AI Fluency Framework certificate"><span>Teaching the AI Fluency Framework</span><small>Anthropic</small></a>
+              <a class="cert-card" href="images/certificates/anthropic-ai-capabilities-limitations.png" target="_blank" rel="noopener noreferrer"><img src="images/certificates/anthropic-ai-capabilities-limitations.png" alt="AI Capabilities and Limitations certificate"><span>AI Fluency: AI Capabilities &amp; Limitations</span><small>Anthropic</small></a>
+              <a class="cert-card" href="images/certificates/anthropic-ai-fluency-foundations.png" target="_blank" rel="noopener noreferrer"><img src="images/certificates/anthropic-ai-fluency-foundations.png" alt="AI Fluency Framework and Foundations certificate"><span>AI Fluency: Framework &amp; Foundations</span><small>Anthropic</small></a>
+              <a class="cert-card" href="images/certificates/linkedin-practical-github-actions.pdf" target="_blank" rel="noopener noreferrer"><img src="images/certificates/linkedin-practical-github-actions.png" alt="Practical GitHub Actions certificate"><span>Practical GitHub Actions</span><small>LinkedIn Learning</small></a>
+            </div>
+          </div>
+        </section>
+        <style>
+          .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+          .cert-card{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:inherit;text-decoration:none;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+          .cert-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+          .cert-card span{font-weight:700;font-size:.95rem}
+          .cert-card small{opacity:.65}
+          @media (max-width:700px){.cert-grid{grid-template-columns:repeat(2,1fr)}}
+        </style>
+
+        <section class="content-section" id="chemmy">
+          <div class="section-heading reveal">
+            <p class="eyebrow">06 / CREATIVE PROJECT</p>
+            <h2><span>Chemmy</span> Tables</h2>
+            <p class="section-intro">A creative project connecting chemistry, design and the wider universe of scientific ideas.</p>
+          </div>
+          <div class="glass-panel reveal chemmy-tables-card">
+            <h3>Chemmy Tables</h3>
+            <p>Project visuals, background and additional information will be featured here.</p>
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=chemmytables@gmail.com" target="_blank" rel="noopener noreferrer">Contact Chemmy Tables</a>
+          </div>
+        </section>
+
+        <section class="content-section contact-section" id="contact">
+          <div class="section-heading reveal">
+            <p class="eyebrow">07 / GET IN TOUCH</p>
+            <h2>Let&rsquo;s <span>Connect</span></h2>
+            <p class="section-intro">For professional inquiries, collaborations and conversations about science and technology.</p>
+          </div>
+          <div class="contact-logo-links reveal">
+            <a href="https://github.com/tchidley" target="_blank" rel="noopener noreferrer" class="contact-logo-link">
+              <img src="images/github-hexagon.png" alt="GitHub Profile"><span>GitHub</span>
+            </a>
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=chidleytristan@gmail.com" target="_blank" rel="noopener noreferrer" class="contact-logo-link">
+              <img src="images/gmail-hexagon.png" alt="Email Tristan"><span>Email</span>
+            </a>
+          </div>
+          <div class="linkedin-card reveal">
+            <div class="linkedin-card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.55V9h3.569v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </div>
+            <div class="linkedin-card-content">
+              <p class="linkedin-card-label">PROFESSIONAL NETWORK</p>
+              <h3>Tristan Chidley</h3>
+              <p>Chemistry | Python | Artificial Intelligence</p>
+              <a href="https://www.linkedin.com/in/tristan-chidley/" target="_blank" rel="noopener noreferrer" class="linkedin-card-link">View LinkedIn Profile</a>
+            </div>
+            <div class="linkedin-card-decoration">in</div>
+          </div>
+        </section>
+
+
+        <section class="content-section projects-section" id="python">
+          <div class="section-heading reveal">
+            <p class="eyebrow">08 / BUILDING &amp; EXPERIMENTING</p>
+            <h2>Python <span>&amp; GitHub Projects</span></h2>
+          </div>
+          <div class="glass-panel reveal">
+            <p>Project showcases will be added here as individual examples, with descriptions, screenshots and links to their source code.</p>
+          </div>
+<div class="projects-grid reveal">
+            <div class="project-card">
+              <a class="project-image-link" href="https://github.com/tchidley/matrix-effect" target="_blank" rel="noopener noreferrer" aria-label="View Matrix Effect GitHub repository">
+                <div class="project-image"><img src="https://raw.githubusercontent.com/tchidley/matrix-effect/main/demo.gif" alt="Animated green Matrix digital rain effect" loading="lazy"></div>
+              </a>
+              <div class="project-content"><h3>Matrix Effect:</h3><p>The iconic Matrix digital rain effect, featuring cascading green characters and a terminal-inspired visual experience.</p></div>
+            </div>
+            <div class="project-card">
+              <a class="project-image-link" href="https://github.com/tchidley/interactive-pixel-painter" target="_blank" rel="noopener noreferrer" aria-label="View Interactive Pixel Painter GitHub repository">
+                <div class="project-image"><iframe src="https://tchidley.github.io/interactive-pixel-painter/" title="Interactive Pixel Painter preview" loading="lazy" style="width:100%;height:100%;border:none;pointer-events:auto;"></iframe></div>
+              </a>
+              <div class="project-content"><h3>Interactive Pixel Painter:</h3><p>An interactive JavaScript pixel painter featuring a mouse-following Chemmy T logo, glowing pixel trails, and bounce animations.</p></div>
+            </div>
+            <div class="project-card">
+              <a class="project-image-link" href="https://tchidley.github.io/lamborghini-interactive-experience/" target="_blank" rel="noopener noreferrer" aria-label="Launch Lamborghini Interactive Experience">
+                <div class="project-image">
+                  <div style="display:flex;align-items:center;justify-content:center;gap:18px;width:100%;height:100%;padding:15px;">
+                    <img class="lamborghini-shield-left" src="images/lamborghini-logo-transparent.png" alt="Lamborghini shield logo" style="width:23%;max-height:165px;object-fit:contain;">
+                    <style>
+                      .lamborghini-wordmark{flex:1.15;width:0;max-width:48%;max-height:130px;object-fit:contain;transform:translateY(14px);transition:filter .35s ease,transform .35s ease}
+                      .project-card:hover .lamborghini-wordmark{filter:hue-rotate(-95deg) saturate(1.8) brightness(1.15) drop-shadow(0 0 6px rgba(0,255,110,.95)) drop-shadow(0 0 18px rgba(0,255,110,.75)) drop-shadow(0 0 38px rgba(0,255,110,.45));transform:translateY(14px) scale(1.08)}
+                      .lamborghini-shield-left{transform:translateX(-25px);transition:transform .45s ease,filter .35s ease}
+                      .lamborghini-shield-right{transform:translateX(25px);transition:transform .45s ease,filter .35s ease}
+                      .project-card:hover .lamborghini-shield-left{transform:translateX(48px);filter:drop-shadow(0 0 6px rgba(0,255,110,.95)) drop-shadow(0 0 18px rgba(0,255,110,.75)) drop-shadow(0 0 38px rgba(0,255,110,.45))}
+                      .project-card:hover .lamborghini-shield-right{transform:translateX(-48px);filter:drop-shadow(0 0 6px rgba(0,255,110,.95)) drop-shadow(0 0 18px rgba(0,255,110,.75)) drop-shadow(0 0 38px rgba(0,255,110,.45))}
+                    </style>
+                    <img class="lamborghini-wordmark" src="images/lamborghini-letters-chrome.png" alt="Lamborghini lettering">
+                    <img class="lamborghini-shield-right" src="images/lamborghini-logo-transparent.png" alt="Lamborghini shield logo" style="width:23%;max-height:165px;object-fit:contain;">
+                  </div>
+                </div>
+              </a>
+              <div class="project-content"><h3>Lamborghini Interactive Experience:</h3><p>An interactive automotive experience featuring clickable keyboard controls, working headlights, and more.</p></div>
+            </div>
+
+            <div class="project-card">
+              <a class="project-image-link" href="https://tchidley.github.io/drum-machine/" target="_blank" rel="noopener noreferrer" aria-label="Launch Chemmy Tunes drum machine">
+                <div class="project-image">
+                  <div style="display:flex;align-items:center;justify-content:center;gap:18px;width:100%;height:100%;padding:15px;">
+                    <img class="drum-note-left" src="images/music-note.png" alt="Music note" style="width:23%;max-height:165px;object-fit:contain;">
+                    <style>
+                      .drum-center{flex:none;width:auto;height:100px;max-width:32%;object-fit:contain;transition:transform .35s ease,filter .35s ease}
+                      .project-card:hover .drum-center{transform:scale(1.08);filter:drop-shadow(0 0 6px rgba(50,80,255,.95)) drop-shadow(0 0 18px rgba(50,80,255,.8)) drop-shadow(0 0 38px rgba(50,80,255,.55))}
+                      .drum-note-left{transform:translateX(-80px);transition:transform .45s ease,filter .35s ease}
+                      .drum-note-right{transform:translateX(80px);transition:transform .45s ease,filter .35s ease}
+                      .project-card:hover .drum-note-left{transform:translateX(80px);filter:drop-shadow(0 0 6px rgba(50,80,255,.95)) drop-shadow(0 0 18px rgba(50,80,255,.8)) drop-shadow(0 0 38px rgba(50,80,255,.55))}
+                      .project-card:hover .drum-note-right{transform:translateX(-80px);filter:drop-shadow(0 0 6px rgba(50,80,255,.95)) drop-shadow(0 0 18px rgba(50,80,255,.8)) drop-shadow(0 0 38px rgba(50,80,255,.55))}
+                      .tc-logo{transition:transform .35s ease,filter .35s ease;filter:drop-shadow(0 3px 4px rgba(0,0,0,.85))}
+                      .project-card:hover .tc-logo{transform:scale(1.15) translateY(-3px);filter:drop-shadow(0 0 6px rgba(255,200,60,.95)) drop-shadow(0 0 18px rgba(255,170,0,.75)) drop-shadow(0 8px 12px rgba(0,0,0,.9))}
+                      .tool-logo{transition:transform .35s ease,filter .35s ease;filter:drop-shadow(0 3px 4px rgba(0,0,0,.85))}
+                      .project-card:hover .tool-logo{transform:translateY(-80px) scale(1.3);filter:drop-shadow(0 0 5px rgba(255,255,255,1)) drop-shadow(0 0 14px rgba(190,210,255,.95)) drop-shadow(0 0 32px rgba(110,145,255,.85)) drop-shadow(0 10px 14px rgba(0,0,0,.9))}
+                    </style>
+                    <img class="drum-center" src="images/danny-carey-drum-set.png" alt="Chemmy Tunes drum kit">
+                    <img class="drum-note-right" src="images/treble-clef.png" alt="Treble clef" style="width:23%;max-height:165px;object-fit:contain;">
+                  </div>
+                </div>
+              </a>
+              <div class="project-content" style="display:flex;align-items:center;gap:18px;"><img class="tc-logo" src="images/chemmy-t-logo.png" alt="TC logo" style="height:3.0em;flex:none;"><h3 style="margin:0;"><a href="https://github.com/tchidley/drum-machine" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">Chemmy Tunes:</a></h3><p style="margin:0;">An interactive drum machine. Drum set: Danny Carey</p><img class="tool-logo" src="images/tool-logo.png" alt="TOOL logo" style="height:3.0em;margin-left:auto;margin-right:24px;flex:none;"></div>
+            </div>
+            <div class="pixel-grid-box reveal" id="pixelGridBox">
+              <canvas id="pixelGridCanvas"></canvas>
+              <div class="pixel-grid-content">
+                <h3>Interactive Pixel Grid:</h3>
+                <p>Move your mouse to light up the grid. Click for a ripple, or double-click for a double wave.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <style>
+        .pixel-grid-box{position:relative;overflow:hidden;margin-top:0;padding:0;min-height:280px;border-radius:24px;border:1px solid rgba(0,255,110,.35);background:#0b0e14;cursor:pointer;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+        .pixel-grid-box:hover{transform:translateY(-12px);border-color:rgba(0,255,110,.95);box-shadow:0 0 12px rgba(0,255,110,.65),0 0 34px rgba(0,255,110,.45),0 18px 45px rgba(0,255,110,.22)}
+        #pixelGridCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+        .pixel-grid-content{position:absolute;left:0;right:0;bottom:0;height:72px;z-index:2;pointer-events:none;background:#12161f;border-top:1px solid rgba(255,255,255,.12);padding:0 34px;display:flex;align-items:center;gap:22px}
+        .pixel-grid-content h3{margin:0;white-space:nowrap}
+        .pixel-grid-content p{margin:0}
+        .glass-panel{border-radius:24px;overflow:hidden}
+        .mercor-row{display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap}
+        .mercor-video{flex:0 1 480px;max-width:480px;width:100%;border-radius:24px;display:block}
+      </style>
+
+      <script>
+        (() => {
+          const box = document.getElementById("pixelGridBox");
+          const canvas = document.getElementById("pixelGridCanvas");
+          const ctx = canvas.getContext("2d");
+          const spacing = 14;
+          const palette = [[88,166,255],[163,113,247],[217,119,87],[52,211,153],[56,189,248]];
+          let mouse = { x: -9999, y: -9999 }, pixels = [], ripples = [], clickTimer = null;
+          function buildGrid() {
+            const r = box.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+            canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            pixels = [];
+            for (let x = spacing/2; x < r.width; x += spacing)
+              for (let y = spacing/2; y < r.height; y += spacing)
+                pixels.push({ x, y, energy: 0, color: palette[(Math.floor(x/spacing) + Math.floor(y/spacing)) % palette.length] });
+          }
+          function pos(e) { const r = box.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+          box.addEventListener("mousemove", e => mouse = pos(e));
+          box.addEventListener("mouseleave", () => mouse = { x: -9999, y: -9999 });
+          box.addEventListener("click", e => { const p = pos(e); clearTimeout(clickTimer); clickTimer = setTimeout(() => ripples.push({ ...p, start: performance.now(), strength: 1 }), 230); });
+          box.addEventListener("dblclick", e => { clearTimeout(clickTimer); const p = pos(e), now = performance.now(); ripples.push({ ...p, start: now, strength: 1.35 }); ripples.push({ ...p, start: now + 180, strength: 1.1 }); });
+          function render(now) {
+            const r = box.getBoundingClientRect();
+            ctx.clearRect(0, 0, r.width, r.height);
+            ripples = ripples.filter(w => now - w.start < 1100);
+            for (const p of pixels) {
+              const dist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+              if (dist < 120) p.energy = Math.max(p.energy, 1 - dist / 120); else p.energy *= 0.92;
+              for (const w of ripples) {
+                const age = (now - w.start) / 1000;
+                if (age < 0) continue;
+                const ring = Math.abs(Math.hypot(p.x - w.x, p.y - w.y) - age * 420);
+                if (ring < 42) p.energy = Math.max(p.energy, (1 - ring / 42) * w.strength * (1 - age / 1.1));
+              }
+              const [red, green, blue] = p.color;
+              if (p.energy > 0.03) {
+                const size = 2 + p.energy * 5;
+                ctx.fillStyle = "rgba(" + red + "," + green + "," + blue + "," + (0.5 + p.energy * 0.6) + ")";
+                ctx.fillRect(p.x - size/2, p.y - size/2, size, size);
+              } else {
+                ctx.fillStyle = "rgba(255,255,255,0.08)";
+                ctx.fillRect(p.x - 1, p.y - 1, 2, 2);
+              }
+            }
+            requestAnimationFrame(render);
+          }
+          buildGrid();
+          addEventListener("resize", buildGrid);
+          requestAnimationFrame(render);
+        })();
+      </script>
+
+      <footer class="site-footer">
+        <a class="footer-brand" href="#home"><img src="images/chemmy-t-logo.png" alt="" loading="lazy" /> TRISTAN CHIDLEY</a>
+        <p>&copy; <span id="current-year">2026</span> Tristan Chidley. All rights reserved.</p>
+        <a href="#home" class="back-to-top">Back to top &#8593;</a>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      const card = document.getElementById("mercorCard");
+      function toggleFlip() {
+        const flipped = card.classList.toggle("flipped");
+        card.setAttribute("aria-pressed", flipped ? "true" : "false");
+      }
+      card.addEventListener("click", toggleFlip);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleFlip(); }
+      });
+    </script>
+  </body>
+</html>
