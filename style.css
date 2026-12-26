@@ -888,6 +888,30 @@ a.mercor-link:hover { background: #333; }
 
 
 
+.sound-lab-logo {
+  width: 145px;
+  height: 145px;
+  object-fit: contain;
+  animation: chemmyTumble 3.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px rgba(215, 173, 85, 0.55));
+  transform-style: preserve-3d;
+}
+
+@keyframes chemmyTumble {
+  0%, 15% {
+    transform: perspective(600px) rotateX(0deg);
+  }
+
+  65% {
+    transform: perspective(600px) rotateX(360deg);
+  }
+
+  100% {
+    transform: perspective(600px) rotateX(360deg);
+  }
+}
+
+
 
 
 
