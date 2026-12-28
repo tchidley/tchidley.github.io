@@ -892,30 +892,23 @@ a.mercor-link:hover { background: #333; }
   width: 45px;
   height: 45px;
   object-fit: contain;
-  animation: chemmyTumble 3.5s ease-in-out infinite;
+  display: block;
+  margin: 0 auto;
+  animation: chemmyCartwheel 3.5s ease-in-out infinite;
   filter: drop-shadow(0 0 12px rgba(215, 173, 85, 0.55));
-  transform-style: preserve-3d;
+  transform-origin: center center;
 }
 
-@keyframes chemmyTumble {
+@keyframes chemmyCartwheel {
   0%, 15% {
-    transform: perspective(600px) rotateY(0deg);
+    transform: rotate(0deg);
   }
 
   65% {
-    transform: perspective(600px) rotateY(360deg);
+    transform: rotate(360deg);
   }
 
   100% {
-    transform: perspective(600px) rotateY(360deg);
+    transform: rotate(360deg);
   }
 }
-
-
-
-
-
-
-
-
-
