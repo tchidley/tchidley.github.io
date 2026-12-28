@@ -912,3 +912,25 @@ a.mercor-link:hover { background: #333; }
     transform: rotate(360deg);
   }
 }
+
+
+
+.project-content:has(.sound-lab-logo) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.sound-lab-logo {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  animation: chemmyCartwheel 3.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px rgba(215, 173, 85, 0.55));
+  transform-origin: center center;
+}
+
