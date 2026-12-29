@@ -1094,3 +1094,36 @@ a.mercor-link:hover { background: #333; }
   display: inline-block;
   margin-right: 18px;
 }
+
+
+
+
+/* Sound Lab: bigger logos + notes, pinch-in on hover */
+.project-content:has(.sound-lab-logo) .sound-lab-logo {
+  width: 96px !important;
+  height: 96px !important;
+  filter: drop-shadow(0 0 6px #f5c542) drop-shadow(0 0 16px rgba(245, 197, 66, 0.75)) !important;
+  transition: translate 0.45s ease;
+}
+
+.project-content:has(.sound-lab-logo):hover .sound-lab-logo:first-of-type {
+  translate: 28px 0;
+}
+
+.project-content:has(.sound-lab-logo):hover .sound-lab-logo:last-of-type {
+  translate: -28px 0;
+}
+
+.project-content:has(.sound-lab-logo) img[src*="images/music/"] {
+  width: auto !important;
+  height: 64px !important;
+  max-height: 84px !important;
+  filter: drop-shadow(0 0 6px #38bdf8) drop-shadow(0 0 16px rgba(56, 189, 248, 0.9)) !important;
+}
+
+
+
+
+
+
+
