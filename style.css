@@ -934,3 +934,83 @@ a.mercor-link:hover { background: #333; }
   transform-origin: center center;
 }
 
+
+.sound-lab-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.sound-lab-stage {
+  position: relative;
+  width: 100%;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sound-lab-logo {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  animation: chemmyCartwheel 3.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px rgba(215, 173, 85, 0.55));
+  transform-origin: center center;
+}
+
+@keyframes chemmyCartwheel {
+  0%, 15% { transform: rotate(0deg); }
+  65% { transform: rotate(360deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.gold-note {
+  position: absolute;
+  width: auto;
+  object-fit: contain;
+  opacity: 0;
+  transform: translateY(14px) scale(0.5) rotate(0deg);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  filter: drop-shadow(0 0 8px rgba(215, 173, 85, 0.65));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.note-1 { height: 52px; left: 6%; top: 8px; }
+.note-2 { height: 48px; left: 19%; top: 42px; }
+.note-3 { height: 46px; left: 30%; top: 2px; }
+.note-4 { height: 50px; left: 39%; top: 50px; }
+.note-5 { height: 42px; right: 30%; top: 6px; }
+.note-6 { height: 28px; right: 20%; top: 58px; }
+.note-7 { height: 48px; right: 12%; top: 38px; }
+.note-8 { height: 68px; right: 2%; top: 0; }
+
+.sound-lab-card:hover .gold-note,
+.sound-lab-card:focus-within .gold-note {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotate(0deg);
+  animation: goldNoteFloat 2.2s ease-in-out infinite alternate;
+}
+
+.sound-lab-card:hover .note-2 { transition-delay: 0.05s; animation-delay: 0.15s; }
+.sound-lab-card:hover .note-3 { transition-delay: 0.10s; animation-delay: 0.30s; }
+.sound-lab-card:hover .note-4 { transition-delay: 0.15s; animation-delay: 0.45s; }
+.sound-lab-card:hover .note-5 { transition-delay: 0.20s; animation-delay: 0.60s; }
+.sound-lab-card:hover .note-6 { transition-delay: 0.25s; animation-delay: 0.75s; }
+.sound-lab-card:hover .note-7 { transition-delay: 0.30s; animation-delay: 0.90s; }
+.sound-lab-card:hover .note-8 { transition-delay: 0.35s; animation-delay: 1.05s; }
+
+@keyframes goldNoteFloat {
+  from { transform: translateY(0) scale(1) rotate(-5deg); }
+  to { transform: translateY(-10px) scale(1.06) rotate(5deg); }
+}
+
+
+
