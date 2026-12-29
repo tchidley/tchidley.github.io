@@ -1067,4 +1067,30 @@ a.mercor-link:hover { background: #333; }
 }
 
 
+.project-image .sound-lab-logo {
+  width: 48px;
+  height: 48px;
+  max-width: 48px;
+  max-height: 48px;
+  object-fit: contain;
+}
 
+.project-image .gold-note {
+  width: auto;
+  max-width: 36px;
+  object-fit: contain;
+}
+
+.project-image .note-1 { height: 34px; }
+.project-image .note-2 { height: 32px; }
+.project-image .note-3 { height: 30px; }
+.project-image .note-4 { height: 32px; }
+.project-image .note-5 { height: 28px; }
+.project-image .note-6 { height: 20px; }
+.project-image .note-7 { height: 32px; }
+.project-image .note-8 { height: 42px; }
+
+.sound-lab-label {
+  display: inline-block;
+  margin-right: 18px;
+}
