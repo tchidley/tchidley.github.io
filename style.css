@@ -937,79 +937,133 @@ a.mercor-link:hover { background: #333; }
 
 .sound-lab-content {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: 12px;
+  text-align: left;
 }
 
-.sound-lab-stage {
+.sound-lab-label {
+  font-size: 1.35em;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.sound-lab-hero {
   position: relative;
   width: 100%;
-  height: 110px;
+  height: 100%;
+  min-height: 170px;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+}
+
+.sound-lab-title-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+  padding: 15px;
+}
+
+.sound-lab-title-row h2 {
+  color: #d7ad55;
+  font-size: 32px;
+  line-height: 1.05;
+  text-align: center;
+  margin: 0;
 }
 
 .sound-lab-logo {
-  width: 45px;
-  height: 45px;
+  width: 72px;
+  height: 72px;
   object-fit: contain;
   display: block;
-  margin: 0 auto;
-  position: relative;
-  z-index: 2;
-  animation: chemmyCartwheel 3.5s ease-in-out infinite;
+  flex: none;
   filter: drop-shadow(0 0 12px rgba(215, 173, 85, 0.55));
   transform-origin: center center;
 }
 
-@keyframes chemmyCartwheel {
+.logo-left {
+  animation: chemmyCartwheelCW 3.5s ease-in-out infinite;
+}
+
+.logo-right {
+  animation: chemmyCartwheelCCW 3.5s ease-in-out infinite;
+}
+
+@keyframes chemmyCartwheelCW {
   0%, 15% { transform: rotate(0deg); }
   65% { transform: rotate(360deg); }
   100% { transform: rotate(360deg); }
 }
 
+@keyframes chemmyCartwheelCCW {
+  0%, 15% { transform: rotate(0deg); }
+  65% { transform: rotate(-360deg); }
+  100% { transform: rotate(-360deg); }
+}
+
 .gold-note {
   position: absolute;
+  left: 0;
   width: auto;
   object-fit: contain;
   opacity: 0;
-  transform: translateY(14px) scale(0.5) rotate(0deg);
-  transition: opacity 0.35s ease, transform 0.35s ease;
-  filter: drop-shadow(0 0 8px rgba(215, 173, 85, 0.65));
   pointer-events: none;
-  z-index: 1;
+  z-index: 3;
+  filter: drop-shadow(0 0 8px rgba(215, 173, 85, 0.65));
 }
 
-.note-1 { height: 52px; left: 6%; top: 8px; }
-.note-2 { height: 48px; left: 19%; top: 42px; }
-.note-3 { height: 46px; left: 30%; top: 2px; }
-.note-4 { height: 50px; left: 39%; top: 50px; }
-.note-5 { height: 42px; right: 30%; top: 6px; }
-.note-6 { height: 28px; right: 20%; top: 58px; }
-.note-7 { height: 48px; right: 12%; top: 38px; }
-.note-8 { height: 68px; right: 2%; top: 0; }
+.note-1 { height: 52px; top: 12px; }
+.note-2 { height: 48px; top: 92px; }
+.note-3 { height: 46px; top: 22px; }
+.note-4 { height: 50px; top: 102px; }
+.note-5 { height: 42px; top: 16px; }
+.note-6 { height: 28px; top: 112px; }
+.note-7 { height: 48px; top: 82px; }
+.note-8 { height: 68px; top: 8px; }
 
-.sound-lab-card:hover .gold-note,
-.sound-lab-card:focus-within .gold-note {
-  opacity: 1;
-  transform: translateY(0) scale(1) rotate(0deg);
-  animation: goldNoteFloat 2.2s ease-in-out infinite alternate;
+.sound-lab-card:hover .note-1,
+.sound-lab-card:hover .note-3,
+.sound-lab-card:hover .note-5,
+.sound-lab-card:hover .note-7 {
+  animation: goldNoteFlyLR 8s linear infinite;
 }
 
-.sound-lab-card:hover .note-2 { transition-delay: 0.05s; animation-delay: 0.15s; }
-.sound-lab-card:hover .note-3 { transition-delay: 0.10s; animation-delay: 0.30s; }
-.sound-lab-card:hover .note-4 { transition-delay: 0.15s; animation-delay: 0.45s; }
-.sound-lab-card:hover .note-5 { transition-delay: 0.20s; animation-delay: 0.60s; }
-.sound-lab-card:hover .note-6 { transition-delay: 0.25s; animation-delay: 0.75s; }
-.sound-lab-card:hover .note-7 { transition-delay: 0.30s; animation-delay: 0.90s; }
-.sound-lab-card:hover .note-8 { transition-delay: 0.35s; animation-delay: 1.05s; }
+.sound-lab-card:hover .note-2,
+.sound-lab-card:hover .note-4,
+.sound-lab-card:hover .note-6,
+.sound-lab-card:hover .note-8 {
+  animation: goldNoteFlyRL 8s linear infinite;
+}
 
-@keyframes goldNoteFloat {
-  from { transform: translateY(0) scale(1) rotate(-5deg); }
-  to { transform: translateY(-10px) scale(1.06) rotate(5deg); }
+.sound-lab-card:hover .note-1 { animation-delay: 0s; }
+.sound-lab-card:hover .note-2 { animation-delay: 1s; }
+.sound-lab-card:hover .note-3 { animation-delay: 2s; }
+.sound-lab-card:hover .note-4 { animation-delay: 3s; }
+.sound-lab-card:hover .note-5 { animation-delay: 4s; }
+.sound-lab-card:hover .note-6 { animation-delay: 5s; }
+.sound-lab-card:hover .note-7 { animation-delay: 6s; }
+.sound-lab-card:hover .note-8 { animation-delay: 7s; }
+
+@keyframes goldNoteFlyLR {
+  0% { opacity: 0; transform: translateX(-70px) translateY(0) rotate(-12deg); }
+  3% { opacity: 1; }
+  10% { opacity: 1; transform: translateX(180px) translateY(-18px) rotate(12deg); }
+  12.5% { opacity: 0; transform: translateX(460px) translateY(10px) rotate(24deg); }
+  100% { opacity: 0; transform: translateX(460px) translateY(10px) rotate(24deg); }
+}
+
+@keyframes goldNoteFlyRL {
+  0% { opacity: 0; transform: translateX(460px) translateY(0) rotate(12deg); }
+  3% { opacity: 1; }
+  10% { opacity: 1; transform: translateX(180px) translateY(-18px) rotate(-12deg); }
+  12.5% { opacity: 0; transform: translateX(-70px) translateY(10px) rotate(-24deg); }
+  100% { opacity: 0; transform: translateX(-70px) translateY(10px) rotate(-24deg); }
 }
 
 
