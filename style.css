@@ -1099,27 +1099,37 @@ a.mercor-link:hover { background: #333; }
 
 
 /* Sound Lab: bigger logos + notes, pinch-in on hover */
-.project-content:has(.sound-lab-logo) .sound-lab-logo {
+.project-image .sound-lab-logo {
   width: 96px !important;
   height: 96px !important;
+  max-width: 96px !important;
+  max-height: 96px !important;
   filter: drop-shadow(0 0 6px #f5c542) drop-shadow(0 0 16px rgba(245, 197, 66, 0.75)) !important;
   transition: translate 0.45s ease;
 }
 
-.project-content:has(.sound-lab-logo):hover .sound-lab-logo:first-of-type {
+.sound-lab-card:hover .logo-left {
   translate: 28px 0;
 }
 
-.project-content:has(.sound-lab-logo):hover .sound-lab-logo:last-of-type {
+.sound-lab-card:hover .logo-right {
   translate: -28px 0;
 }
 
-.project-content:has(.sound-lab-logo) img[src*="images/music/"] {
-  width: auto !important;
-  height: 64px !important;
-  max-height: 84px !important;
+.project-image .gold-note {
+  max-width: none !important;
   filter: drop-shadow(0 0 6px #38bdf8) drop-shadow(0 0 16px rgba(56, 189, 248, 0.9)) !important;
 }
+
+.project-image .note-1 { height: 68px !important; }
+.project-image .note-2 { height: 64px !important; }
+.project-image .note-3 { height: 60px !important; }
+.project-image .note-4 { height: 64px !important; }
+.project-image .note-5 { height: 56px !important; }
+.project-image .note-6 { height: 40px !important; }
+.project-image .note-7 { height: 64px !important; }
+.project-image .note-8 { height: 84px !important; }
+
 
 
 /* Publications - compact height, still 1 per line */
