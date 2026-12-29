@@ -1122,6 +1122,44 @@ a.mercor-link:hover { background: #333; }
 }
 
 
+/* Publications - compact height, still 1 per line */
+.publications-grid,
+.publication-list {
+  gap: 12px !important;
+}
+
+.publication-card,
+.publication-item,
+.publication-box {
+  padding: 14px 22px !important;
+  min-height: 0 !important;
+}
+
+.publication-card h3,
+.publication-item h3,
+.publication-box h3 {
+  margin: 0 0 6px 0 !important;
+  line-height: 1.25 !important;
+  font-size: 1.05rem !important;
+}
+
+.publication-card p,
+.publication-item p,
+.publication-box p {
+  margin: 0 0 6px 0 !important;
+  line-height: 1.45 !important;
+}
+
+.publication-card .publication-meta,
+.publication-item .publication-meta,
+.publication-box .publication-meta {
+  margin-top: 4px !important;
+  line-height: 1.35 !important;
+}
+
+
+
+
 
 
 
