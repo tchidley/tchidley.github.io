@@ -1196,6 +1196,40 @@ a.mercor-link:hover { background: #333; }
 
 
 
+/* 07 / GET IN TOUCH - 【entity-GitHub¦canonical_name=GitHub】 | LinkedIn | Email on one line */
+.contact-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:28px;
+  flex-wrap:nowrap;
+  width:100%;
+}
+.contact-row .linkedin-card{
+  flex:0 1 560px;
+  margin:0;
+}
+.contact-row .contact-logo-link{
+  flex:0 0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+@media (max-width: 850px){
+  .contact-row{
+    flex-wrap:wrap;
+  }
+  .contact-row .linkedin-card{
+    order:-1;
+    flex:1 1 100%;
+  }
+}
+
+
+
 
 
 
